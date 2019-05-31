@@ -1,3 +1,4 @@
+分号加括号：结构体和类
 .cpp->.ii->.s->.o->.out
 .ii: pre-compiling
 .ii->.s:编译器(ccl)
