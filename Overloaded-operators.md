@@ -51,3 +51,39 @@ z = x+y;
 2.=（）[] -> ->* must be members
 3.赋值operator应该是member。
 4.所有其他binary operator做成非成员的（firend）。
+
+
+不修改算子都传const，+=，-=不需要加const。返回值为const不能做左值。
+
++-*/%^&|~
+-const T operatorX(const T&I, const T&r)const;
+
+!&&||<<===>=>
+-bool operatorX(const T&I,const T&r)const;
+
+[]
+-T&T::operator[](int index)
+
+++--
+
+const Integer& operator++();//++在前面
+const Integer operator++(int); //++在后面
+const Integer& operator--();//--在前面
+const Integer operator--(int); //--在后面
+
+operator++:
+//++i
+const Integer& Integer::operator++(){
+ *this +=1;//increment
+return *this;
+}
+//i++
+const Integer Integer::operator++(int){
+Integer old(*this);//fetch
+++(*this);//increment
+return old;//return
+}
+
+//call
+++x; //calls x.operator++();
+x++; //calls x.operator++(0);
